@@ -54,17 +54,17 @@ namespace POCOGenerator.SQLServer.DbObjects
         {
             get
             {
-                if (string.Compare(ParameterMode, "IN", true) == 0)
+                if (string.Compare(ParameterMode, "IN", StringComparison.OrdinalIgnoreCase) == 0)
                     return ParameterDirection.Input;
-                else if (string.Compare(ParameterMode, "INOUT", true) == 0)
+                else if (string.Compare(ParameterMode, "INOUT", StringComparison.OrdinalIgnoreCase) == 0)
                     return ParameterDirection.InputOutput;
-                else if (string.Compare(ParameterMode, "OUT", true) == 0)
+                else if (string.Compare(ParameterMode, "OUT", StringComparison.OrdinalIgnoreCase) == 0)
                     return ParameterDirection.Output;
                 return ParameterDirection.Input;
             }
         }
 
-        public bool IsResult { get { return string.Compare(is_result, "YES", true) == 0; } }
+        public bool IsResult => string.Compare(is_result, "YES", StringComparison.OrdinalIgnoreCase) == 0;
 
         #endregion
 

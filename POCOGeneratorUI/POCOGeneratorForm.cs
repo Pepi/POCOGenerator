@@ -449,36 +449,31 @@ namespace POCOGeneratorUI
             {
                 BuildDbGroup<TVP>(e.Node, ImageType.TVP, this.isCheckedTVPs);
             }
-            else if (e.Node.Tag is Table)
+            else if (e.Node.Tag is Table table)
             {
-                Table table = e.Node.Tag as Table;
                 BuildColumnsNode(e.Node, table.TableColumns);
                 BuildPrimaryKeyNode(e.Node, table.PrimaryKey);
                 BuildUniqueKeysNode(e.Node, table.UniqueKeys);
                 BuildForeignKeysNode(e.Node, table.ForeignKeys);
                 BuildIndexesNode(e.Node, table.Indexes);
             }
-            else if (e.Node.Tag is POCOGenerator.Objects.View)
+            else if (e.Node.Tag is POCOGenerator.Objects.View view)
             {
-                POCOGenerator.Objects.View view = e.Node.Tag as POCOGenerator.Objects.View;
                 BuildColumnsNode(e.Node, view.ViewColumns);
                 BuildIndexesNode(e.Node, view.Indexes);
             }
-            else if (e.Node.Tag is Procedure)
+            else if (e.Node.Tag is Procedure procedure)
             {
-                Procedure procedure = e.Node.Tag as Procedure;
                 BuildParametersNode(e.Node, procedure.ProcedureParameters);
                 BuildColumnsNode(e.Node, procedure.ProcedureColumns);
             }
-            else if (e.Node.Tag is Function)
+            else if (e.Node.Tag is Function function)
             {
-                Function function = e.Node.Tag as Function;
                 BuildParametersNode(e.Node, function.FunctionParameters);
                 BuildColumnsNode(e.Node, function.FunctionColumns);
             }
-            else if (e.Node.Tag is TVP)
+            else if (e.Node.Tag is TVP tvp)
             {
-                TVP tvp = e.Node.Tag as TVP;
                 BuildColumnsNode(e.Node, tvp.TVPColumns);
             }
             else if (e.Node.Tag is IEnumerable<TableColumn>)

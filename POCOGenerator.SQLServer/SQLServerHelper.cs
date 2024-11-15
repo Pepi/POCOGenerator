@@ -47,17 +47,39 @@ namespace POCOGenerator.SQLServer
             // https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-data-type-mappings
             switch (dataType)
             {
-                case "bigint": sqlParameter.SqlDbType = SqlDbType.BigInt; break;
-                case "binary": sqlParameter.SqlDbType = SqlDbType.VarBinary; break;
-                case "bit": sqlParameter.SqlDbType = SqlDbType.Bit; break;
-                case "char": sqlParameter.SqlDbType = SqlDbType.Char; break;
-                case "date": sqlParameter.SqlDbType = SqlDbType.Date; break;
-                case "datetime": sqlParameter.SqlDbType = SqlDbType.DateTime; break;
-                case "datetime2": sqlParameter.SqlDbType = SqlDbType.DateTime2; break;
-                case "datetimeoffset": sqlParameter.SqlDbType = SqlDbType.DateTimeOffset; break;
-                case "decimal": sqlParameter.SqlDbType = SqlDbType.Decimal; break;
-                case "filestream": sqlParameter.SqlDbType = SqlDbType.VarBinary; break;
-                case "float": sqlParameter.SqlDbType = SqlDbType.Float; break;
+                case "bigint":
+                    sqlParameter.SqlDbType = SqlDbType.BigInt;
+                    break;
+                case "binary":
+                    sqlParameter.SqlDbType = SqlDbType.VarBinary;
+                    break;
+                case "bit":
+                    sqlParameter.SqlDbType = SqlDbType.Bit;
+                    break;
+                case "char":
+                    sqlParameter.SqlDbType = SqlDbType.Char;
+                    break;
+                case "date":
+                    sqlParameter.SqlDbType = SqlDbType.Date;
+                    break;
+                case "datetime":
+                    sqlParameter.SqlDbType = SqlDbType.DateTime;
+                    break;
+                case "datetime2":
+                    sqlParameter.SqlDbType = SqlDbType.DateTime2;
+                    break;
+                case "datetimeoffset":
+                    sqlParameter.SqlDbType = SqlDbType.DateTimeOffset;
+                    break;
+                case "decimal":
+                    sqlParameter.SqlDbType = SqlDbType.Decimal;
+                    break;
+                case "filestream":
+                    sqlParameter.SqlDbType = SqlDbType.VarBinary;
+                    break;
+                case "float":
+                    sqlParameter.SqlDbType = SqlDbType.Float;
+                    break;
                 case "geography":
                     sqlParameter.SqlDbType = SqlDbType.Udt;
                     sqlParameter.UdtTypeName = "Geography";
@@ -70,37 +92,81 @@ namespace POCOGenerator.SQLServer
                     sqlParameter.SqlDbType = SqlDbType.Udt;
                     sqlParameter.UdtTypeName = "HierarchyId";
                     break;
-                case "image": sqlParameter.SqlDbType = SqlDbType.Image; break;
-                case "int": sqlParameter.SqlDbType = SqlDbType.Int; break;
-                case "money": sqlParameter.SqlDbType = SqlDbType.Money; break;
-                case "nchar": sqlParameter.SqlDbType = SqlDbType.NChar; break;
-                case "ntext": sqlParameter.SqlDbType = SqlDbType.NText; break;
-                case "numeric": sqlParameter.SqlDbType = SqlDbType.Decimal; break;
-                case "nvarchar": sqlParameter.SqlDbType = SqlDbType.NVarChar; break;
-                case "real": sqlParameter.SqlDbType = SqlDbType.Real; break;
-                case "rowversion": sqlParameter.SqlDbType = SqlDbType.Timestamp; break;
-                case "smalldatetime": sqlParameter.SqlDbType = SqlDbType.SmallDateTime; break;
-                case "smallint": sqlParameter.SqlDbType = SqlDbType.SmallInt; break;
-                case "smallmoney": sqlParameter.SqlDbType = SqlDbType.SmallMoney; break;
-                case "sql_variant": sqlParameter.SqlDbType = SqlDbType.Variant; break;
-                case "text": sqlParameter.SqlDbType = SqlDbType.Text; break;
-                case "time": sqlParameter.SqlDbType = SqlDbType.Time; break;
-                case "timestamp": sqlParameter.SqlDbType = SqlDbType.Timestamp; break;
-                case "tinyint": sqlParameter.SqlDbType = SqlDbType.TinyInt; break;
-                case "uniqueidentifier": sqlParameter.SqlDbType = SqlDbType.UniqueIdentifier; break;
-                case "varbinary": sqlParameter.SqlDbType = SqlDbType.VarBinary; break;
-                case "varchar": sqlParameter.SqlDbType = SqlDbType.VarChar; break;
-                case "xml": sqlParameter.SqlDbType = SqlDbType.Xml; break;
+                case "image":
+                    sqlParameter.SqlDbType = SqlDbType.Image;
+                    break;
+                case "int":
+                    sqlParameter.SqlDbType = SqlDbType.Int;
+                    break;
+                case "money":
+                    sqlParameter.SqlDbType = SqlDbType.Money;
+                    break;
+                case "nchar":
+                    sqlParameter.SqlDbType = SqlDbType.NChar;
+                    break;
+                case "ntext":
+                    sqlParameter.SqlDbType = SqlDbType.NText;
+                    break;
+                case "numeric":
+                    sqlParameter.SqlDbType = SqlDbType.Decimal;
+                    break;
+                case "nvarchar":
+                    sqlParameter.SqlDbType = SqlDbType.NVarChar;
+                    break;
+                case "real":
+                    sqlParameter.SqlDbType = SqlDbType.Real;
+                    break;
+                case "rowversion":
+                    sqlParameter.SqlDbType = SqlDbType.Timestamp;
+                    break;
+                case "smalldatetime":
+                    sqlParameter.SqlDbType = SqlDbType.SmallDateTime;
+                    break;
+                case "smallint":
+                    sqlParameter.SqlDbType = SqlDbType.SmallInt;
+                    break;
+                case "smallmoney":
+                    sqlParameter.SqlDbType = SqlDbType.SmallMoney;
+                    break;
+                case "sql_variant":
+                    sqlParameter.SqlDbType = SqlDbType.Variant;
+                    break;
+                case "text":
+                    sqlParameter.SqlDbType = SqlDbType.Text;
+                    break;
+                case "time":
+                    sqlParameter.SqlDbType = SqlDbType.Time;
+                    break;
+                case "timestamp":
+                    sqlParameter.SqlDbType = SqlDbType.Timestamp;
+                    break;
+                case "tinyint":
+                    sqlParameter.SqlDbType = SqlDbType.TinyInt;
+                    break;
+                case "uniqueidentifier":
+                    sqlParameter.SqlDbType = SqlDbType.UniqueIdentifier;
+                    break;
+                case "varbinary":
+                    sqlParameter.SqlDbType = SqlDbType.VarBinary;
+                    break;
+                case "varchar":
+                    sqlParameter.SqlDbType = SqlDbType.VarChar;
+                    break;
+                case "xml":
+                    sqlParameter.SqlDbType = SqlDbType.Xml;
+                    break;
                 default:
                     if (database.TVPs != null)
                     {
                         // could be more than one tvp with the same name but with different schema
                         // there's no way to differentiate between them
-                        // beacuse the data type from the procedure parameter doesn't come with the schema name
-                        ITVP tvp = database.TVPs.Where(t => string.Compare(t.Name, parameter.ParameterDataType, true) == 0).FirstOrDefault();
+                        // because the data type from the procedure parameter doesn't come with the schema name
+                        ITVP tvp = database.TVPs.FirstOrDefault(t => string.Compare(t.Name, parameter.ParameterDataType, StringComparison.OrdinalIgnoreCase) == 0);
                         if (tvp != null)
                         {
-                            sqlParameter.TypeName = parameter.ParameterDataType;
+                            //sqlParameter.TypeName = parameter.ParameterDataType;
+                            sqlParameter.TypeName = $"[{tvp.Schema}].[{parameter.ParameterDataType}]";
+
                             sqlParameter.SqlDbType = SqlDbType.Structured;
                             sqlParameter.Value = GetTVPDataTable(tvp);
                         }
@@ -416,42 +482,114 @@ namespace POCOGenerator.SQLServer
                 {
                     switch ((column.DataTypeName ?? string.Empty).ToLower())
                     {
-                        case "bigint": tvpDataTable.Columns.Add(column.ColumnName, typeof(long)); break;
-                        case "binary": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[])); break;
-                        case "bit": tvpDataTable.Columns.Add(column.ColumnName, typeof(bool)); break;
-                        case "char": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        case "date": tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime)); break;
-                        case "datetime": tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime)); break;
-                        case "datetime2": tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime)); break;
-                        case "datetimeoffset": tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTimeOffset)); break;
-                        case "decimal": tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal)); break;
-                        case "filestream": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[])); break;
-                        case "float": tvpDataTable.Columns.Add(column.ColumnName, typeof(double)); break;
-                        case "geography": tvpDataTable.Columns.Add(column.ColumnName, typeof(Microsoft.SqlServer.Types.SqlGeography)); break;
-                        case "geometry": tvpDataTable.Columns.Add(column.ColumnName, typeof(Microsoft.SqlServer.Types.SqlGeometry)); break;
-                        case "hierarchyid": tvpDataTable.Columns.Add(column.ColumnName, typeof(Microsoft.SqlServer.Types.SqlHierarchyId)); break;
-                        case "image": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[])); break;
-                        case "int": tvpDataTable.Columns.Add(column.ColumnName, typeof(int)); break;
-                        case "money": tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal)); break;
-                        case "nchar": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        case "ntext": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        case "numeric": tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal)); break;
-                        case "nvarchar": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        case "real": tvpDataTable.Columns.Add(column.ColumnName, typeof(float)); break;
-                        case "rowversion": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[])); break;
-                        case "smalldatetime": tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime)); break;
-                        case "smallint": tvpDataTable.Columns.Add(column.ColumnName, typeof(short)); break;
-                        case "smallmoney": tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal)); break;
-                        case "sql_variant": tvpDataTable.Columns.Add(column.ColumnName, typeof(object)); break;
-                        case "text": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        case "time": tvpDataTable.Columns.Add(column.ColumnName, typeof(TimeSpan)); break;
-                        case "timestamp": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[])); break;
-                        case "tinyint": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte)); break;
-                        case "uniqueidentifier": tvpDataTable.Columns.Add(column.ColumnName, typeof(Guid)); break;
-                        case "varbinary": tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[])); break;
-                        case "varchar": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        case "xml": tvpDataTable.Columns.Add(column.ColumnName, typeof(string)); break;
-                        default: tvpDataTable.Columns.Add(column.ColumnName, typeof(object)); break;
+                        case "bigint":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(long));
+                            break;
+                        case "binary":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[]));
+                            break;
+                        case "bit":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(bool));
+                            break;
+                        case "char":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        case "date":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime));
+                            break;
+                        case "datetime":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime));
+                            break;
+                        case "datetime2":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime));
+                            break;
+                        case "datetimeoffset":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTimeOffset));
+                            break;
+                        case "decimal":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal));
+                            break;
+                        case "filestream":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[]));
+                            break;
+                        case "float":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(double));
+                            break;
+                        case "geography":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(Microsoft.SqlServer.Types.SqlGeography));
+                            break;
+                        case "geometry":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(Microsoft.SqlServer.Types.SqlGeometry));
+                            break;
+                        case "hierarchyid":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(Microsoft.SqlServer.Types.SqlHierarchyId));
+                            break;
+                        case "image":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[]));
+                            break;
+                        case "int":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(int));
+                            break;
+                        case "money":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal));
+                            break;
+                        case "nchar":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        case "ntext":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        case "numeric":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal));
+                            break;
+                        case "nvarchar":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        case "real":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(float));
+                            break;
+                        case "rowversion":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[]));
+                            break;
+                        case "smalldatetime":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(DateTime));
+                            break;
+                        case "smallint":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(short));
+                            break;
+                        case "smallmoney":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(decimal));
+                            break;
+                        case "sql_variant":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(object));
+                            break;
+                        case "text":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        case "time":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(TimeSpan));
+                            break;
+                        case "timestamp":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[]));
+                            break;
+                        case "tinyint":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte));
+                            break;
+                        case "uniqueidentifier":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(Guid));
+                            break;
+                        case "varbinary":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(byte[]));
+                            break;
+                        case "varchar":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        case "xml":
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(string));
+                            break;
+                        default:
+                            tvpDataTable.Columns.Add(column.ColumnName, typeof(object));
+                            break;
                     }
                 }
             }
@@ -523,7 +661,7 @@ namespace POCOGenerator.SQLServer
 
         protected override string GetProcedureCommandText(IProcedure procedure)
         {
-            return string.Format("[{0}].[{1}]", ((ISchema)procedure).Schema, procedure.Name);
+            return $"[{((ISchema)procedure).Schema}].[{procedure.Name}]";
         }
 
         protected override IEnumerable<IProcedureColumn> GetSchemaProcedureColumns(DataTable schemaTable)
@@ -544,7 +682,7 @@ namespace POCOGenerator.SQLServer
             {
                 try
                 {
-                    procedure.ProcedureColumns = GetProcedureWithTemporaryTablesSchema(procedure, connection);
+                    procedure.ProcedureColumnsList = GetProcedureWithTemporaryTablesSchema(procedure, connection);
                 }
                 catch
                 {
@@ -557,7 +695,8 @@ namespace POCOGenerator.SQLServer
             }
         }
 
-        protected virtual List<IProcedureColumn> GetProcedureWithTemporaryTablesSchema(IProcedure procedure, DbConnection connection)
+        protected virtual List<List<IProcedureColumn>> GetProcedureWithTemporaryTablesSchema(IProcedure procedure,
+            DbConnection connection)
         {
             using (IDbCommand command = GetCommand())
             {
@@ -609,7 +748,7 @@ namespace POCOGenerator.SQLServer
 
         protected override string GetFunctionCommandText(IFunction function)
         {
-            string commandText = string.Format("select * from [{0}].[{1}](", ((ISchema)function).Schema, function.Name);
+            string commandText = $"select * from [{((ISchema)function).Schema}].[{function.Name}](";
             foreach (IProcedureParameter parameter in function.ProcedureParameters.OrderBy(c => c.ParameterOrdinal ?? 0))
             {
                 if (parameter.IsResult == false)

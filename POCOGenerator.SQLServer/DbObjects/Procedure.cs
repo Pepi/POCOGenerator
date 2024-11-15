@@ -12,7 +12,19 @@ namespace POCOGenerator.SQLServer.DbObjects
 
         public IDatabase Database { get; set; }
         public List<IProcedureParameter> ProcedureParameters { get; set; }
-        public List<IProcedureColumn> ProcedureColumns { get; set; }
+        //public List<IProcedureColumn> ProcedureColumns
+        //{
+        //    get => ProcedureColumnsList?.FirstOrDefault();
+
+        //    set => _ = value;
+        //}
+
+        public List<IProcedureColumn> ProcedureColumns
+        {
+            get { return ProcedureColumnsList.FirstOrDefault(); }
+        }
+
+        public List<List<IProcedureColumn>> ProcedureColumnsList { get; set; }
         public string Description { get; set; }
         public Exception Error { get; set; }
         public string ClassName { get; set; }
@@ -26,7 +38,10 @@ namespace POCOGenerator.SQLServer.DbObjects
 
         public string Schema { get { return routine_schema; } }
         public string Name { get { return routine_name; } }
-        public IEnumerable<IColumn> Columns { get { return (ProcedureColumns != null ? ProcedureColumns.Cast<IColumn>() : null); } }
+        //public IEnumerable<IColumn> Columns { get { return (ProcedureColumns != null ? ProcedureColumns.Cast<IColumn>() : null); } }
+
+        public IEnumerable<IColumn> Columns => (ProcedureColumnsList?.FirstOrDefault())?.Cast<IColumn>();
+
         public virtual DbObjectType DbObjectType { get { return DbObjectType.Procedure; } }
 
         #endregion

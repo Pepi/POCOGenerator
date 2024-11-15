@@ -185,15 +185,18 @@ namespace POCOGenerator.Db
         {
             if (procedures.HasAny())
             {
-                procedures.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                procedures.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 foreach (var procedure in procedures)
                 {
                     if (procedure.ProcedureParameters.HasAny())
                         procedure.ProcedureParameters.Sort((x, y) => (x.ParameterOrdinal ?? 0).CompareTo(y.ParameterOrdinal ?? 0));
 
-                    if (procedure.ProcedureColumns.HasAny())
-                        procedure.ProcedureColumns.Sort((x, y) => (x.ColumnOrdinal ?? 0).CompareTo(y.ColumnOrdinal ?? 0));
+                    if (procedure.ProcedureColumnsList.HasAny())
+                        procedure.ProcedureColumnsList.ForEach(l => l.Sort((x,
+                            y) => (x.ColumnOrdinal ?? 0).CompareTo(y.ColumnOrdinal ?? 0)));
+
+
                 }
             }
         }
@@ -202,7 +205,7 @@ namespace POCOGenerator.Db
         {
             if (tvps.HasAny())
             {
-                tvps.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                tvps.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 foreach (var tvp in tvps)
                 {
@@ -225,7 +228,7 @@ namespace POCOGenerator.Db
                     connection.Open();
                     return
                         GetSchemaDatabases(connection)
-                        .Where(d => string.IsNullOrEmpty(initialDatabase) || string.Compare(d.ToString(), initialDatabase, true) == 0)
+                        .Where(d => string.IsNullOrEmpty(initialDatabase) || string.Compare(d.ToString(), initialDatabase, StringComparison.OrdinalIgnoreCase) == 0)
                         .ToList();
                 }
             }
@@ -327,7 +330,7 @@ namespace POCOGenerator.Db
                 {
                     try
                     {
-                        bool isBuildSchemaTVPsForOtherObjectTypes = (isEnableTVPs == false);
+                        //bool isBuildSchemaTVPsForOtherObjectTypes = (isEnableTVPs == false);
                         BuildSchemaTVPs(database, systemObjects);
                     }
                     catch (Exception ex)
@@ -1126,7 +1129,7 @@ namespace POCOGenerator.Db
                 {
                     connection.Open();
                     procedure.ProcedureParameters = GetSchemaProcedureParameters(connection, procedure).ToList();
-                    procedure.ProcedureColumns = GetProcedureSchema(procedure, connection);
+                    procedure.ProcedureColumnsList = GetProcedureSchema(procedure, connection);
                 }
                 catch (Exception ex)
                 {
@@ -1135,13 +1138,12 @@ namespace POCOGenerator.Db
             }
 
             procedure.ProcedureParameters?.ForEach(p => p.Procedure = procedure);
-
-            procedure.ProcedureColumns?.ForEach(c => c.Procedure = procedure);
+            procedure.ProcedureColumnsList?.ForEach(l => l?.ForEach(c => c.Procedure = procedure));
         }
 
         protected abstract IEnumerable<IProcedureParameter> GetSchemaProcedureParameters(DbConnection connection, IProcedure procedure);
 
-        protected virtual List<IProcedureColumn> GetProcedureSchema(IProcedure procedure, DbConnection connection)
+        protected virtual List<List<IProcedureColumn>> GetProcedureSchema(IProcedure procedure, DbConnection connection)
         {
             using (IDbCommand command = GetCommand())
             {
@@ -1162,16 +1164,31 @@ namespace POCOGenerator.Db
 
         protected abstract string GetProcedureCommandText(IProcedure procedure);
 
-        protected virtual List<IProcedureColumn> GetProcedureSchema(IDbCommand command)
+        protected virtual List<List<IProcedureColumn>> GetProcedureSchema(IDbCommand command)
         {
+            //using (IDataReader reader = command.ExecuteReader(CommandBehavior.SchemaOnly))
+            //{
+            //    DataTable schemaTable = reader.GetSchemaTable();
+            //    return schemaTable != null ? GetSchemaProcedureColumns(schemaTable).ToList() : null;
+            //}
+
+            var procedureColumnsList = new List<List<IProcedureColumn>>();
+
+
             using (IDataReader reader = command.ExecuteReader(CommandBehavior.SchemaOnly))
             {
-                DataTable schemaTable = reader.GetSchemaTable();
-                if (schemaTable != null)
-                    return GetSchemaProcedureColumns(schemaTable).ToList();
-                else
-                    return null;
+                do
+                {
+                    DataTable schemaTable = reader.GetSchemaTable();
+
+                    var procedureColumns = schemaTable != null ? GetSchemaProcedureColumns(schemaTable).ToList() : null;
+                    if (procedureColumns != null && procedureColumns.Count > 0)
+                        procedureColumnsList.Add(procedureColumns);
+
+                } while (reader.NextResult());
             }
+
+            return procedureColumnsList;
         }
 
         protected abstract IEnumerable<IProcedureColumn> GetSchemaProcedureColumns(DataTable schemaTable);
@@ -1239,7 +1256,7 @@ namespace POCOGenerator.Db
 
                     isScalarFunction = function.ProcedureParameters.Where(param => param.IsResult).HasSingle();
                     if (isScalarFunction == false)
-                        function.ProcedureColumns = GetFunctionSchema(function, connection);
+                        function.ProcedureColumnsList = GetFunctionSchema(function, connection);
                 }
                 catch (Exception ex)
                 {
@@ -1250,18 +1267,15 @@ namespace POCOGenerator.Db
             if (isScalarFunction == false)
             {
                 function.ProcedureParameters?.ForEach(p => p.Procedure = function);
-                function.ProcedureColumns?.ForEach(c => c.Procedure = function);
+                function.ProcedureColumnsList?.ForEach(l => l.ForEach(c => c.Procedure = function));
             }
 
             return isScalarFunction;
         }
 
-        protected virtual IEnumerable<IProcedureParameter> GetSchemaFunctionParameters(DbConnection connection, IFunction function)
-        {
-            return new IProcedureParameter[0];
-        }
+        protected virtual IEnumerable<IProcedureParameter> GetSchemaFunctionParameters(DbConnection connection, IFunction function) => Array.Empty<IProcedureParameter>();
 
-        protected virtual List<IProcedureColumn> GetFunctionSchema(IFunction function, DbConnection connection)
+        protected virtual List<List<IProcedureColumn>> GetFunctionSchema(IFunction function, DbConnection connection)
         {
             using (IDbCommand command = GetCommand())
             {
@@ -1276,26 +1290,49 @@ namespace POCOGenerator.Db
                         command.Parameters.Add(GetParameter(parameter, function.Database));
                 }
 
+
+                var procedureColumnsList = new List<List<IProcedureColumn>>();
                 using (IDataReader reader = command.ExecuteReader(CommandBehavior.SchemaOnly))
                 {
-                    DataTable schemaTable = reader.GetSchemaTable();
-                    if (schemaTable != null)
-                        return GetSchemaFunctionColumns(schemaTable).ToList();
-                    else
-                        return null;
+                    do
+                    {
+                        var schemaTable = reader.GetSchemaTable();
+                        var procedureColumns = schemaTable != null ? GetSchemaFunctionColumns(schemaTable).ToList() : null;
+                        if (procedureColumns != null && procedureColumns.Count > 0)
+                            procedureColumnsList.Add(procedureColumns);
+                    } while (reader.NextResult());
+
                 }
+
+                return procedureColumnsList;
             }
+
+            /*
+
+            var procedureColumnsList = new List<List<IProcedureColumn>>();
+
+
+               using (IDataReader reader = command.ExecuteReader(CommandBehavior.SchemaOnly))
+               {
+                   do
+                   {
+                       DataTable schemaTable = reader.GetSchemaTable();
+
+                       var procedureColumns = schemaTable != null ? GetSchemaProcedureColumns(schemaTable).ToList() : null;
+                       if (procedureColumns != null && procedureColumns.Count > 0)
+                           procedureColumnsList.Add(procedureColumns);
+
+                   } while (reader.NextResult());
+               }
+
+               return procedureColumnsList;
+
+            */
         }
 
-        protected virtual string GetFunctionCommandText(IFunction function)
-        {
-            return null;
-        }
+        protected virtual string GetFunctionCommandText(IFunction function) => null;
 
-        protected virtual IEnumerable<IProcedureColumn> GetSchemaFunctionColumns(DataTable schemaTable)
-        {
-            return new IProcedureColumn[0];
-        }
+        protected virtual IEnumerable<IProcedureColumn> GetSchemaFunctionColumns(DataTable schemaTable) => Array.Empty<IProcedureColumn>();
 
         #endregion
 

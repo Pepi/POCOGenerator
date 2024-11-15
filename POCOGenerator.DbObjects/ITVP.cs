@@ -9,5 +9,7 @@ namespace POCOGenerator.DbObjects
         int TVPId { get; }
         List<ITVPColumn> TVPColumns { get; set; }
         DataTable TVPDataTable { get; set; }
+
+         string Schema { get; }
     }
 }

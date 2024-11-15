@@ -36,19 +36,10 @@ namespace POCOGenerator.Objects
         private Version version;
         /// <summary>Gets the version of the server.</summary>
         /// <value>The version of the server.</value>
-        public Version Version
-        {
-            get
-            {
-                if (this.server.Version == null)
-                    return null;
-
-                if (this.version == null)
-                    this.version = new Version(this.server.Version);
-
-                return this.version;
-            }
-        }
+        public Version Version =>
+            this.server.Version == null
+                ? null
+                : this.version ?? (this.version = new Version(this.server.Version));
 
         private CachedEnumerable<POCOGenerator.DbObjects.IDatabase, Database> databases;
         /// <summary>Gets the collection of databases that belong to this server.</summary>

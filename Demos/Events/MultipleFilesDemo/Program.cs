@@ -328,11 +328,14 @@ namespace MultipleFilesDemo
 
         private static string GetNamespace(string @namespace, Database database, string dbGroup, string schema)
         {
-            string fullNamespace = string.Format("{0}.{1}", database, dbGroup);
+            var fullNamespace = $"{database}.{dbGroup}";
+
             if (string.IsNullOrEmpty(@namespace) == false)
-                fullNamespace = string.Format("{0}.{1}", @namespace, fullNamespace);
+                fullNamespace = $"{@namespace}.{fullNamespace}";
+
             if (string.IsNullOrEmpty(schema) == false)
-                fullNamespace = string.Format("{0}.{1}", fullNamespace, schema);
+                fullNamespace = $"{fullNamespace}.{schema}";
+
             return fullNamespace;
         }
 
@@ -345,7 +348,7 @@ namespace MultipleFilesDemo
             if (Directory.Exists(path) == false)
                 Directory.CreateDirectory(path);
 
-            string fileName = string.Join("_", className.Split(Path.GetInvalidFileNameChars())) + ".cs";
+            var fileName = string.Join("_", className.Split(Path.GetInvalidFileNameChars())) + ".cs";
 
             path = Path.Combine(path, fileName);
             File.WriteAllText(path, poco);

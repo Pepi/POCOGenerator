@@ -529,27 +529,27 @@ namespace POCOGenerator
 
             SetDatabaseAccessibleTables(databasesAccessibleObjects);
 
-            databasesAccessibleObjects.Sort((x, y) => x.Database.ToString().CompareTo(y.Database.ToString()));
+            databasesAccessibleObjects.Sort((x, y) => string.Compare(x.Database.ToString(), y.Database.ToString(), StringComparison.Ordinal));
 
             foreach (var item in databasesAccessibleObjects)
             {
                 if (item.Tables.HasAny())
-                    item.Tables.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                    item.Tables.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 if (item.AccessibleTables.HasAny())
-                    item.AccessibleTables.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                    item.AccessibleTables.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 if (item.Views.HasAny())
-                    item.Views.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                    item.Views.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 if (item.Procedures.HasAny())
-                    item.Procedures.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                    item.Procedures.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 if (item.Functions.HasAny())
-                    item.Functions.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                    item.Functions.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 if (item.TVPs.HasAny())
-                    item.TVPs.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                    item.TVPs.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
             }
 
             return databasesAccessibleObjects;

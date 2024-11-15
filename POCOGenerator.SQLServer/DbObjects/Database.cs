@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using POCOGenerator.DbObjects;
 
 namespace POCOGenerator.SQLServer.DbObjects
@@ -27,9 +28,24 @@ namespace POCOGenerator.SQLServer.DbObjects
             return Name;
         }
 
+        private SqlConnectionStringBuilder _csb;
+
+
         public string GetDatabaseConnectionString(string connectionString)
         {
-            return connectionString + (connectionString.EndsWith(";") ? string.Empty : ";") + string.Format("Initial Catalog={0};", Name);
+            if (_csb == null)
+            {
+                _csb = new SqlConnectionStringBuilder(connectionString)
+                {
+                    Pooling = true,
+                    ApplicationIntent = ApplicationIntent.ReadOnly,
+                    InitialCatalog = Name
+                };
+            }
+
+            return _csb.ToString();
+
+            //return connectionString + (connectionString.EndsWith(";") ? string.Empty : ";") + string.Format("Initial Catalog={0};", Name);
         }
     }
 }
