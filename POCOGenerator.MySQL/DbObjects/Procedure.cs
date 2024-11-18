@@ -11,7 +11,8 @@ namespace POCOGenerator.MySQL.DbObjects
 
         public IDatabase Database { get; set; }
         public List<IProcedureParameter> ProcedureParameters { get; set; }
-        public List<IProcedureColumn> ProcedureColumns { get; set; }
+
+        public List<IProcedureColumn> ProcedureColumns => ProcedureColumnsList?.FirstOrDefault();
         public List<List<IProcedureColumn>> ProcedureColumnsList { get; set; }
         public string Description { get; set; }
         public Exception Error { get; set; }

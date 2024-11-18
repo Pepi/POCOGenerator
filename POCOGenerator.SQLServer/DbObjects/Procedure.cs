@@ -12,17 +12,9 @@ namespace POCOGenerator.SQLServer.DbObjects
 
         public IDatabase Database { get; set; }
         public List<IProcedureParameter> ProcedureParameters { get; set; }
-        //public List<IProcedureColumn> ProcedureColumns
-        //{
-        //    get => ProcedureColumnsList?.FirstOrDefault();
 
-        //    set => _ = value;
-        //}
+        public List<IProcedureColumn> ProcedureColumns => ProcedureColumnsList?.FirstOrDefault();
 
-        public List<IProcedureColumn> ProcedureColumns
-        {
-            get { return ProcedureColumnsList.FirstOrDefault(); }
-        }
 
         public List<List<IProcedureColumn>> ProcedureColumnsList { get; set; }
         public string Description { get; set; }
