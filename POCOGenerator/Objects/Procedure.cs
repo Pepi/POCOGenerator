@@ -80,7 +80,11 @@ namespace POCOGenerator.Objects
                     yield break;
 
                 if (this.procedureColumns == null)
-                    this.procedureColumns = new CachedEnumerable<POCOGenerator.DbObjects.IProcedureColumn, ProcedureColumn>(this.procedure.ProcedureColumns, pc => new ProcedureColumn(pc, this));
+                    this.procedureColumns =
+                        new CachedEnumerable<POCOGenerator.DbObjects.IProcedureColumn, ProcedureColumn>(
+                            this.procedure.ProcedureColumns,
+                            pc => new ProcedureColumn(pc, this)
+                            );
 
                 foreach (var procedureColumn in this.procedureColumns)
                 {
