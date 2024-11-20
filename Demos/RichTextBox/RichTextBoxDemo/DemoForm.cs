@@ -17,7 +17,7 @@ namespace RichTextBoxDemo
         {
             try { txtConnectionString.Text = File.ReadAllText("ConnectionString.txt"); } catch { }
             if (string.IsNullOrEmpty(txtConnectionString.Text))
-                txtConnectionString.Text = @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=AdventureWorks2014;Integrated Security=True";
+                txtConnectionString.Text = @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=SportBet;Integrated Security=True";
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)

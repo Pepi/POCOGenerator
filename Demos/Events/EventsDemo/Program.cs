@@ -12,7 +12,7 @@ namespace EventsDemo
             IGenerator generator = GeneratorFactory.GetGenerator();
             try { generator.Settings.Connection.ConnectionString = File.ReadAllText("ConnectionString.txt"); } catch { }
             if (string.IsNullOrEmpty(generator.Settings.Connection.ConnectionString))
-                generator.Settings.Connection.ConnectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=AdventureWorks2014;Integrated Security=True";
+                generator.Settings.Connection.ConnectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=SportBet;Integrated Security=True";
             generator.Settings.DatabaseObjects.IncludeAll = true;
             generator.Settings.POCO.CommentsWithoutNull = true;
             generator.Settings.ClassName.IncludeSchema = true;
