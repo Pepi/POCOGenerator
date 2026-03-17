@@ -86,7 +86,7 @@ namespace POCOGenerator.Db
         {
             if (server.Databases.HasAny())
             {
-                server.Databases.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                server.Databases.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 foreach (var database in server.Databases)
                 {
@@ -103,7 +103,7 @@ namespace POCOGenerator.Db
         {
             if (tables.HasAny())
             {
-                tables.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                tables.Sort((x, y) => string.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                 foreach (var table in tables)
                 {
@@ -135,7 +135,7 @@ namespace POCOGenerator.Db
 
                     if (table.UniqueKeys.HasAny())
                     {
-                        table.UniqueKeys.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                        table.UniqueKeys.Sort((x, y) => String.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                         foreach (var uniqueKey in table.UniqueKeys)
                         {
@@ -146,7 +146,7 @@ namespace POCOGenerator.Db
 
                     if (table.ForeignKeys.HasAny())
                     {
-                        table.ForeignKeys.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                        table.ForeignKeys.Sort((x, y) => String.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                         foreach (var foreignKey in table.ForeignKeys)
                         {
@@ -157,7 +157,7 @@ namespace POCOGenerator.Db
 
                     if (table.PrimaryForeignKeys.HasAny())
                     {
-                        table.PrimaryForeignKeys.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                        table.PrimaryForeignKeys.Sort((x, y) => String.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                         // this is probably redundant
                         foreach (var primaryForeignKey in table.PrimaryForeignKeys)
@@ -169,7 +169,7 @@ namespace POCOGenerator.Db
 
                     if (table.Indexes.HasAny())
                     {
-                        table.Indexes.Sort((x, y) => x.ToString().CompareTo(y.ToString()));
+                        table.Indexes.Sort((x, y) => String.Compare(x.ToString(), y.ToString(), StringComparison.Ordinal));
 
                         foreach (var index in table.Indexes)
                         {

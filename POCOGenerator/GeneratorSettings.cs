@@ -11,6 +11,9 @@ namespace POCOGenerator
     /// <summary>The settings determine the database connection, what database objects will be generated to classes and how the POCO classes will be generated.</summary>
     public interface Settings
     {
+        /// <summary>Root directory name</summary>
+        string BaseDirectory { get; set; }
+
         /// <summary>Resets all settings to their default values.</summary>
         void Reset();
 
@@ -540,9 +543,12 @@ namespace POCOGenerator
             this.SyntaxHighlight = new SyntaxHighlightSettings(lockObject);
         }
 
+        public string BaseDirectory { get; set; }
+
         public GeneratorSettings(Settings settings)
             : this(new object())
         {
+
             #region Connection
 
             this.Connection.ConnectionString = settings.Connection.ConnectionString;
@@ -722,6 +728,8 @@ namespace POCOGenerator
         #endregion
 
         #region Reset
+
+
 
         public void Reset()
         {

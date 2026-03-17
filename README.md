@@ -1,4 +1,4 @@
-﻿![POCO Generator UI](./Solution%20Items/Images/POCOGeneratorUI.jpg "POCO Generator UI")
+![POCO Generator UI](./Solution%20Items/Images/POCOGeneratorUI.jpg "POCO Generator UI")
 
 # POCO Generator
 

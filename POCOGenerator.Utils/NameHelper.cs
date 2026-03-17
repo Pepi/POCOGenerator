@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Pluralize.NET;
@@ -65,7 +66,7 @@ namespace POCOGenerator.Utils
         private static string ToSingular(string word)
         {
             return (
-                (string.Compare(word, word.ToUpper(), false) == 0) ?
+                (String.CompareOrdinal(word, word.ToUpper()) == 0) ?
                 new Pluralizer().Singularize(word.ToLower()).ToUpper() :
                 new Pluralizer().Singularize(word)
             );
@@ -74,7 +75,7 @@ namespace POCOGenerator.Utils
         private static string ToPlural(string word)
         {
             return (
-                (string.Compare(word, word.ToUpper(), false) == 0) ?
+                (string.CompareOrdinal(word, word.ToUpper()) == 0) ?
                 new Pluralizer().Pluralize(word.ToLower()).ToUpper() :
                 new Pluralizer().Pluralize(word)
             );
@@ -109,23 +110,27 @@ namespace POCOGenerator.Utils
             return name;
         }
 
-        public static List<string> GetWords(string name)
-        {
-            List<string> camelCaseWords = new List<string>();
+        public static List<string> GetWords(string name) =>
+            (name.Split('_').SelectMany(word => regexCamelCase.Matches(word).Cast<Match>(),
+                (word, match) => match.Groups["word"].Value)).ToList();
 
-            string[] words = name.Split('_');
-            foreach (string word in words)
-            {
-                foreach (Match match in regexCamelCase.Matches(word))
-                    camelCaseWords.Add(match.Groups["word"].Value);
-            }
 
-            return camelCaseWords;
-        }
+        public static string ToPascalCase(this string s) =>
+            s == null ? string.Empty :
+            s.Length < 2 ? s : char.ToUpperInvariant(s[0]) + s.Substring(1).ToLowerInvariant();
+
 
         #endregion
 
         #region Clean Name
+
+        public static string CleanInvalidChars(this object name) =>
+            name == default
+                ? string.Empty
+                : string.Join("_",
+                    name.ToString()
+                        .Split(Path.GetInvalidFileNameChars()));
+
 
         public static string CleanName(string name)
         {

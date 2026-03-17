@@ -56,6 +56,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\POCOGenerator.Utils\POCOGenerator.Utils.csproj">
+      <Project>{74E97281-C6CE-4241-A201-F3A8CA566A0E}</Project>
+      <Name>POCOGenerator.Utils</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\POCOGenerator\POCOGenerator.csproj">
       <Project>{8e9f1307-4dad-4f02-97f0-c0bce59b1b86}</Project>
       <Name>POCOGenerator</Name>

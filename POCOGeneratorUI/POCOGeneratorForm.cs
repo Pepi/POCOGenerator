@@ -8,6 +8,7 @@ using System.Runtime.Serialization.Formatters.Binary;
 using System.Windows.Forms;
 using POCOGenerator;
 using POCOGenerator.Objects;
+using POCOGenerator.Utils;
 using POCOGeneratorUI.ConnectionDialog;
 using POCOGeneratorUI.Disclaimer;
 using POCOGeneratorUI.Filtering;
@@ -3193,7 +3194,7 @@ namespace POCOGeneratorUI
             {
                 string fileName = Export_MultipleFiles_GetFileName(className, schema, database);
                 string path = Path.Combine(folder, fileName);
-                File.WriteAllText(path, poco);
+                FileExt.WriteAllTextChecked(path, poco);
                 return true;
             }
             catch (Exception ex)
@@ -3516,7 +3517,7 @@ namespace POCOGeneratorUI
 
                 string fileName = Export_MultipleFiles_GetFileName(className, schema, database);
                 path = Path.Combine(path, fileName);
-                File.WriteAllText(path, poco);
+                FileExt.WriteAllTextChecked(path, poco);
                 return true;
             }
             catch (Exception ex)

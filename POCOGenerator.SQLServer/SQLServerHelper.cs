@@ -16,11 +16,22 @@ namespace POCOGenerator.SQLServer
         #region Constructor
 
         public SQLServerHelper(string connectionString)
-            : base(connectionString, new SQLServerSupport())
+            : base(SQLServerHelper.SetConnectionString(connectionString).ToString(), new SQLServerSupport())
         {
         }
 
         #endregion
+
+
+        private static SqlConnectionStringBuilder SetConnectionString(string connectionString)
+        {
+            var csb = new SqlConnectionStringBuilder(connectionString)
+            {
+                Pooling = true,
+                ApplicationIntent = ApplicationIntent.ReadOnly
+            };
+            return csb;
+        }
 
         #region Connection, Command & Parameter
 
@@ -165,7 +176,8 @@ namespace POCOGenerator.SQLServer
                         if (tvp != null)
                         {
                             //sqlParameter.TypeName = parameter.ParameterDataType;
-                            sqlParameter.TypeName = $"[{tvp.Schema}].[{parameter.ParameterDataType}]";
+                            //sqlParameter.TypeName = $"[{tvp.Schema}].[{parameter.ParameterDataType}]";
+                            sqlParameter.TypeName = $"[{tvp.Schema}].[{tvp.Name}]";
 
                             sqlParameter.SqlDbType = SqlDbType.Structured;
                             sqlParameter.Value = GetTVPDataTable(tvp);

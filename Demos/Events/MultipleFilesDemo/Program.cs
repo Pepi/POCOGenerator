@@ -1,32 +1,64 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
+using System.Net;
 using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
 using POCOGenerator;
 using POCOGenerator.Objects;
+using POCOGenerator.Utils;
 
 namespace MultipleFilesDemo
 {
+
     class Program
     {
         static void Main()
         {
             IGenerator generator = GeneratorFactory.GetGenerator();
-            try { generator.Settings.Connection.ConnectionString = File.ReadAllText("ConnectionString.txt"); } catch { }
+            try
+            { generator.Settings.Connection.ConnectionString = File.ReadAllText("ConnectionString.txt"); }
+            catch { }
             if (string.IsNullOrEmpty(generator.Settings.Connection.ConnectionString))
                 generator.Settings.Connection.ConnectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=SportBet;Integrated Security=True";
             generator.Settings.DatabaseObjects.IncludeAll = true;
             generator.Settings.POCO.Using = true;
             //generator.Settings.POCO.Namespace = "MultipleFilesDemo";
+
+            /**/
+
+            generator.Settings.DatabaseObjects.IncludeAll = true;
+            generator.Settings.POCO.Comments = true;
+            generator.Settings.POCO.PartialClass = true;
+            generator.Settings.POCO.ComplexTypes = true;
             generator.Settings.POCO.Namespace = "Lottomatica.DapperExt";
+            generator.Settings.ClassName.IncludeSchema = false;
+            generator.Settings.ClassName.IgnoreDboSchema = false;
+            generator.Settings.ClassName.CamelCase = true;
+            // wrap using & namespace around each class
+            generator.Settings.POCO.WrapAroundEachClass = true;
+            generator.Settings.BaseDirectory = @"C:\Users\p.taliani\Sviluppo\Works\Varie\c#\POCOGenerator\POCO-Complex\Output";
+
+            /**/
+
+
+
+
 
             generator.Settings.POCO.CommentsWithoutNull = true;
 
             // wrap using & namespace around each class
             generator.Settings.POCO.WrapAroundEachClass = true;
 
-            string root = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            if (string.IsNullOrEmpty(generator.Settings.BaseDirectory))
+                generator.Settings.BaseDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+
+            string root = generator.Settings.BaseDirectory;
+
+            //string root = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
             Console.WriteLine("Root Path:");
             Console.WriteLine(root);
@@ -44,16 +76,30 @@ namespace MultipleFilesDemo
             {
                 // create server folder
 
-                string server = e.Server.ToString();
-                string folder = string.Join("_", server.Split(Path.GetInvalidFileNameChars()));
+                //string server = e.Server.ToString();
+
+
+                //  string folder = ()sender
+
+                //var iGenerator = (IGenerator)sender;
+
+                //string folder = string.Join("_", server.Split(Path.GetInvalidFileNameChars()));
+                string folder = e.Server.CleanInvalidChars();
+
+                //string folder = string.IsNullOrEmpty(iGenerator.Settings.POCO.Namespace)
+                //    ? string.Join("_",
+                //        server.Split(Path.GetInvalidFileNameChars()))
+                //    : iGenerator.Settings.POCO.Namespace;
 
                 path = Path.Combine(path, folder);
 
-                if (Directory.Exists(path))
-                {
-                    try { Directory.Delete(path, true); }
-                    catch { }
-                }
+                //if (Directory.Exists(path))
+                //{
+
+                //    try
+                //    { Directory.Delete(path, true); }
+                //    catch { }
+                //}
 
                 if (Directory.Exists(path) == false)
                     Directory.CreateDirectory(path);
@@ -68,15 +114,16 @@ namespace MultipleFilesDemo
 
                     if (string.IsNullOrEmpty(@namespace) == false)
                     {
-                        folder = string.Join("_", @namespace.Split(Path.GetInvalidFileNameChars()));
+                        //folder = string.Join("_", @namespace.Split(Path.GetInvalidFileNameChars()));
+                        folder =  @namespace.CleanInvalidChars();
 
                         path = Path.Combine(path, folder);
 
-                        if (Directory.Exists(path) == false)
-                            Directory.CreateDirectory(path);
+                        //if (Directory.Exists(path) == false)
+                        //    Directory.CreateDirectory(path);
 
                         indent += INDENT_SIZE;
-                        Console.WriteLine("{0}{1}", new string(' ', indent), folder);
+                        Console.WriteLine("Base:{0}{1}", new string(' ', indent), folder);
                     }
                 }
             };
@@ -87,12 +134,14 @@ namespace MultipleFilesDemo
             generator.DatabaseGenerating += (object sender, DatabaseGeneratingEventArgs e) =>
             {
                 string database = e.Database.ToString();
-                string folder = string.Join("_", database.Split(Path.GetInvalidFileNameChars()));
+                //string folder = string.Join("_", database.Split(Path.GetInvalidFileNameChars()));
+                string folder =  database.CleanInvalidChars();
 
-                path = Path.Combine(path, folder);
+                //path = Path.Combine(path, folder);
+                path += $".{folder}";
 
-                if (Directory.Exists(path) == false)
-                    Directory.CreateDirectory(path);
+                //if (Directory.Exists(path) == false)
+                //    Directory.CreateDirectory(path);
 
                 indent += INDENT_SIZE;
                 Console.WriteLine("{0}{1}", new string(' ', indent), folder);
@@ -103,6 +152,9 @@ namespace MultipleFilesDemo
             // create Tables folder
             generator.TablesGenerating += (object sender, TablesGeneratingEventArgs e) =>
             {
+                var uno = sender as IGenerator;
+
+
                 DbGroupGenerating("Tables", ref path, ref indent, filesCount);
             };
 
@@ -315,20 +367,29 @@ namespace MultipleFilesDemo
 
         private const int INDENT_SIZE = 4;
 
+        private static void DbGroupGenerating(List<string> schemas, ref string path, ref int indent, OrderedDictionary filesCount)
+        {
+
+            schemas.
+
+        }
         private static void DbGroupGenerating(string dbGroup, ref string path, ref int indent, OrderedDictionary filesCount)
         {
-            path = Path.Combine(path, dbGroup);
+            //dbGroup = "Pippo";
+
+            //path = Path.Combine(path, dbGroup);
 
             if (Directory.Exists(path) == false)
                 Directory.CreateDirectory(path);
 
             indent += INDENT_SIZE;
-            Console.WriteLine("{0}{1}", new string(' ', indent), dbGroup);
+            //Console.WriteLine("{0}{1}", new string(' ', indent), dbGroup);
+            Console.WriteLine("{0}{1}", new string(' ', indent), "dbGroup");
 
             filesCount.Clear();
         }
 
-        private static string GetNamespace(string @namespace, Database database, string dbGroup, string schema)
+        private static string GetNamespace(string @namespace, Database database, string schema, string dbGroup)
         {
             var fullNamespace = $"{database}.{dbGroup}";
 
@@ -343,7 +404,7 @@ namespace MultipleFilesDemo
 
         private static void DbObjectPOCO(string className, string poco, string schema, string path, OrderedDictionary filesCount)
         {
-            schema = string.Join("_", (schema ?? string.Empty).Split(Path.GetInvalidFileNameChars()));
+            schema = (string.Join("_", (schema ?? string.Empty).Split(Path.GetInvalidFileNameChars())));
 
             path = Path.Combine(path, schema);
 
@@ -353,7 +414,7 @@ namespace MultipleFilesDemo
             var fileName = string.Join("_", className.Split(Path.GetInvalidFileNameChars())) + ".cs";
 
             path = Path.Combine(path, fileName);
-            File.WriteAllText(path, poco);
+            FileExt.WriteAllTextChecked(path, poco);
 
             if (filesCount.Contains(schema))
                 filesCount[schema] = (int)filesCount[schema] + 1;
